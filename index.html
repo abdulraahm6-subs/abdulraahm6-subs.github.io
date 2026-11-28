@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&display=swap&subset=arabic"><meta name="robots" content="noindex"><title>فيديو بترجمة عربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@400;500;700;800;900&family=Almarai:wght@400;700;800&family=Noto+Kufi+Arabic:wght@400..900&family=Noto+Naskh+Arabic:wght@400..700&family=Amiri:wght@400;700&family=El+Messiri:wght@400..700&display=swap"><meta name="robots" content="noindex"><title>فيديو بترجمة عربي</title>
 <style>
 body{margin:0;background:#111;color:#eee;font-family:system-ui,Segoe UI,Tahoma,sans-serif}
 main{max-width:960px;margin:0 auto;padding:16px}
@@ -8,9 +8,9 @@ h1{font-size:20px;margin:8px 0 12px}
 #box{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 #player,#player iframe{position:absolute;inset:0;width:100%;height:100%}
 #cap{z-index:4;position:absolute;left:0;right:0;bottom:var(--bt,14%);display:flex;justify-content:center;pointer-events:none;direction:rtl}
-#capt{background:#000;color:#fff;font-family:Cairo,Tajawal,"Segoe UI",Tahoma,sans-serif;font-weight:var(--fw,800);font-size:calc(clamp(20px,4.6vw,36px)*var(--sc,1));line-height:1.55;padding:.1em .7em;min-width:42%;max-width:96%;box-sizing:border-box;text-align:center;border-radius:4px;-webkit-font-smoothing:antialiased}
+#capt{background:var(--bg,rgba(0,0,0,1));color:var(--tc,#fff);text-shadow:var(--sh,none);font-family:var(--ff,Cairo),Cairo,Tajawal,"Segoe UI",Tahoma,sans-serif;font-weight:var(--fw,800);font-size:calc(clamp(20px,4.6vw,36px)*var(--sc,1));line-height:1.55;padding:.1em .7em;min-width:42%;max-width:96%;box-sizing:border-box;text-align:center;border-radius:4px;-webkit-font-smoothing:antialiased}
 #capt:empty{display:none}
-#ctl{margin-top:12px;display:grid;gap:8px;font-size:14px;color:#ccc}#ctl .r{display:flex;align-items:center;gap:8px}#ctl label{min-width:70px}#ctl button{padding:8px 14px}#ctl input[type=range]{flex:1}
+#ctl{margin-top:12px;font-size:14px;color:#ccc}#ctl summary{cursor:pointer;padding:10px 0;font-weight:700;color:#fff}#ctl .r{margin:8px 0;flex-wrap:wrap}.sw{width:28px;height:28px;border-radius:50%;border:2px solid #666;display:inline-block;cursor:pointer}#ctl select{flex:1;padding:8px;border-radius:6px;background:#222;color:#fff;border:1px solid #444}#ctl input[type=color]{width:40px;height:32px;padding:0;border:0;background:none}#ctl .r{display:flex;align-items:center;gap:8px}#ctl label{min-width:70px}#ctl button{padding:8px 14px}#ctl input[type=range]{flex:1}
 #box:fullscreen{aspect-ratio:auto;width:100vw;height:100vh}#box:-webkit-full-screen{aspect-ratio:auto;width:100vw;height:100vh}
 .row{display:flex;gap:8px;margin-top:14px;direction:ltr}
 input{flex:1;padding:10px;border-radius:6px;border:1px solid #444;background:#222;color:#fff}
@@ -20,7 +20,7 @@ button{padding:10px 16px;border:0;border-radius:6px;background:#fff;color:#000;f
 <h1 id="ttl">No More Weakling. Time To Rule The Ring</h1>
 <div id="box"><div id="player"></div><div id="cap"><span id="capt"></span></div></div>
 <div class="row"><input id="u" placeholder="https://youtu.be/..."><button id="go">ترجم فيديو تاني</button></div>
-<div style="margin-top:10px"><button id="fs" onclick="fsToggle()">⛶ ملء الشاشة</button></div><div id="ctl"><div class="r"><label>حجم الخط</label><button id="szm">A-</button><button id="szp">A+</button></div><div class="r"><label>سُمك الخط</label><input id="wt" type="range" min="400" max="900" step="100"></div><div class="r"><label>مكان الشريط</label><button id="pdn">⬇</button><button id="pup">⬆</button></div></div><div id="st">الفيديو الأول جاهز بالترجمة. دوس تشغيل.</div>
+<div style="margin-top:10px"><button id="fs" onclick="fsToggle()">⛶ ملء الشاشة</button></div><details id="ctl"><summary>⚙ إعدادات الترجمة</summary><div class="r"><label>حجم الخط</label><button id="szm">A-</button><button id="szp">A+</button></div><div class="r"><label>سُمك الخط</label><input id="wt" type="range" min="400" max="900" step="100"></div><div class="r"><label>نوع الخط</label><select id="ff"><option value="Cairo">Cairo</option><option value="Tajawal">Tajawal</option><option value="Almarai">Almarai</option><option value="Noto Kufi Arabic">Noto Kufi</option><option value="Noto Naskh Arabic">Noto Naskh</option><option value="Amiri">Amiri</option><option value="El Messiri">El Messiri</option></select></div><div class="r"><label>لون النص</label><span class="sw" data-k="tc" data-v="#ffffff" style="background:#ffffff"></span><span class="sw" data-k="tc" data-v="#ffe14d" style="background:#ffe14d"></span><span class="sw" data-k="tc" data-v="#4dffb8" style="background:#4dffb8"></span><span class="sw" data-k="tc" data-v="#6ec6ff" style="background:#6ec6ff"></span><span class="sw" data-k="tc" data-v="#000000" style="background:#000000"></span><input id="tc" type="color"></div><div class="r"><label>لون الشريط</label><span class="sw" data-k="bc" data-v="#000000" style="background:#000000"></span><span class="sw" data-k="bc" data-v="#ffffff" style="background:#ffffff"></span><span class="sw" data-k="bc" data-v="#c00000" style="background:#c00000"></span><span class="sw" data-k="bc" data-v="#0b3d91" style="background:#0b3d91"></span><input id="bc" type="color"></div><div class="r"><label>شفافية الشريط</label><input id="ba" type="range" min="0" max="100" step="5"></div><div class="r"><label></label><button id="nobar">بدون شريط</button><button id="bar">إظهار الشريط</button></div><div class="r"><label>حدود الحروف</label><input id="sw" type="range" min="0" max="6" step="1"></div><div class="r"><label>لون الحدود</label><span class="sw" data-k="sc2" data-v="#000000" style="background:#000000"></span><span class="sw" data-k="sc2" data-v="#ffffff" style="background:#ffffff"></span><input id="sc2" type="color"></div><div class="r"><label>مكان الشريط</label><button id="pdn">⬇</button><button id="pup">⬆</button></div><div class="r"><button id="rst">إعادة الضبط للافتراضي</button></div></details><div id="st">الفيديو الأول جاهز بالترجمة. دوس تشغيل.</div>
 </main>
 <script>
 const TAG=/\[[^\]]*\]|\([^)]*\)|\{[^}]*\}|[♪♫♬]+/g;const clean=t=>t.replace(TAG," ").replace(/\s{2,}/g," ").trim();
@@ -57,11 +57,19 @@ document.getElementById("go").onclick=async()=>{const st=document.getElementById
  for(let i=0;i<cs.length;i+=25){st.textContent="بترجم… "+Math.min(i+25,cs.length)+" من "+cs.length;out.push(...await tr(cs.slice(i,i+25).map(c=>c[2])))}
  cues=cs.map((c,i)=>[c[0],c[1],clean(out[i]||"")]).filter(c=>c[2]);load(id);st.textContent="خلصت. "+cues.length+" سطر. دوس تشغيل.";}catch(e){st.textContent="مشكلة: "+(e.message||e)}};
 
-(function(){const R=document.documentElement.style;let o={sc:1,fw:800,bt:14};try{o=Object.assign(o,JSON.parse(localStorage.getItem("subset")||"{}"))}catch(x){}
-function ap(){R.setProperty("--sc",o.sc);R.setProperty("--fw",o.fw);R.setProperty("--bt",o.bt+"%");document.getElementById("wt").value=o.fw;try{localStorage.setItem("subset",JSON.stringify(o))}catch(x){}}
-const $=i=>document.getElementById(i);
+(function(){const R=document.documentElement.style;const D={sc:1,fw:800,bt:14,ff:"Cairo",tc:"#ffffff",bc:"#000000",ba:100,sw:0,sc2:"#000000"};let o=Object.assign({},D);try{o=Object.assign(o,JSON.parse(localStorage.getItem("subset2")||localStorage.getItem("subset")||"{}"))}catch(x){}
+const $=i=>document.getElementById(i);const rgb=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
+function ap(){const b=rgb(o.bc);R.setProperty("--sc",o.sc);R.setProperty("--fw",o.fw);R.setProperty("--bt",o.bt+"%");R.setProperty("--ff",'"'+o.ff+'"');R.setProperty("--tc",o.tc);R.setProperty("--bg","rgba("+b[0]+","+b[1]+","+b[2]+","+(o.ba/100)+")");
+ let sh="none";if(o.sw>0){const w=o.sw,c=o.sc2,p=[];for(let a=0;a<360;a+=30){p.push((Math.cos(a*Math.PI/180)*w).toFixed(1)+"px "+(Math.sin(a*Math.PI/180)*w).toFixed(1)+"px 0 "+c)}sh=p.join(",")}R.setProperty("--sh",sh);
+ $("wt").value=o.fw;$("ff").value=o.ff;$("tc").value=o.tc;$("bc").value=o.bc;$("ba").value=o.ba;$("sw").value=o.sw;$("sc2").value=o.sc2;try{localStorage.setItem("subset2",JSON.stringify(o))}catch(x){}}
 $("szm").onclick=()=>{o.sc=Math.max(.6,+(o.sc-.1).toFixed(2));ap()};$("szp").onclick=()=>{o.sc=Math.min(2.2,+(o.sc+.1).toFixed(2));ap()};
-$("wt").oninput=e=>{o.fw=+e.target.value;ap()};
-$("pdn").onclick=()=>{o.bt=Math.max(0,o.bt-2);ap()};$("pup").onclick=()=>{o.bt=Math.min(60,o.bt+2);ap()};ap();})();
+$("wt").oninput=e=>{o.fw=+e.target.value;ap()};$("ff").onchange=e=>{o.ff=e.target.value;ap()};
+["tc","bc","sc2"].forEach(k=>{$(k).oninput=e=>{o[k]=e.target.value;ap()}});
+$("ba").oninput=e=>{o.ba=+e.target.value;ap()};$("sw").oninput=e=>{o.sw=+e.target.value;ap()};
+$("nobar").onclick=()=>{o.ba=0;ap()};$("bar").onclick=()=>{if(o.ba===0)o.ba=100;ap()};
+document.querySelectorAll(".sw[data-k]").forEach(e=>{e.onclick=()=>{o[e.dataset.k]=e.dataset.v;ap()}});
+$("pdn").onclick=()=>{o.bt=Math.max(0,o.bt-2);ap()};$("pup").onclick=()=>{o.bt=Math.min(60,o.bt+2);ap()};
+$("rst").onclick=()=>{o=Object.assign({},D);ap()};ap();})();
+
 function setTitle(){try{const d=player.getVideoData();if(d&&d.title)document.getElementById("ttl").textContent=d.title}catch(x){}}
 </script></body></html>
