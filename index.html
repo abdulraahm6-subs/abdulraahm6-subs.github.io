@@ -25,7 +25,7 @@ let cues=[[0.8, 3.7, "أنا الابن الأصغر لعائلة فالي لل�
 let vid="YGquao8LEc8",player;
 const INV="https://yt.chocolatemoo53.com";
 function load(id){vid=id;if(player&&player.loadVideoById)player.loadVideoById(id);}
-window.onYouTubeIframeAPIReady=()=>{player=new YT.Player("player",{videoId:vid,playerVars:{playsinline:1,rel:0}});
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player("player",{videoId:vid,playerVars:{playsinline:1,rel:0,cc_load_policy:0},events:{onReady:function(e){try{e.target.unloadModule("captions")}catch(x){}},onStateChange:function(e){try{e.target.unloadModule("captions")}catch(x){}}}});
  setInterval(()=>{if(!player||!player.getCurrentTime)return;const t=player.getCurrentTime();
   const c=cues.find(c=>t>=c[0]&&t<=c[1]+0.3);document.getElementById("cap").textContent=c?c[2]:"";},200);};
 const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);
