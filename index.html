@@ -13,13 +13,20 @@ h1{font-size:20px;margin:8px 0 12px}
 #capt{pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #ctl{margin-top:12px;font-size:14px;color:#ccc}#ctl summary{cursor:pointer;padding:10px 0;font-weight:700;color:#fff}#ctl .r{margin:8px 0;flex-wrap:wrap}.sw{width:28px;height:28px;border-radius:50%;border:2px solid #666;display:inline-block;cursor:pointer}#ctl select{flex:1;padding:8px;border-radius:6px;background:#222;color:#fff;border:1px solid #444}#ctl input[type=color]{width:40px;height:32px;padding:0;border:0;background:none}#ctl .r{display:flex;align-items:center;gap:8px}#ctl label{min-width:70px}#ctl button{padding:8px 14px}#ctl input[type=range]{flex:1}
 #box:fullscreen{aspect-ratio:auto;width:100vw;height:100vh}#box:-webkit-full-screen{aspect-ratio:auto;width:100vw;height:100vh}
+#tap,#fsbar{display:none}
+#box.fsm{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;aspect-ratio:auto;max-width:none}
+#box.fsm #tap{display:block;position:absolute;inset:0;z-index:3}
+#box.fsm #fsbar{display:flex;position:absolute;top:8px;left:8px;right:8px;z-index:10;justify-content:space-between;gap:8px;direction:ltr}
+#fsbar button{padding:8px 12px;opacity:.9}
+#box.fsm #ctl{position:absolute;top:56px;right:8px;z-index:10;max-height:68%;overflow:auto;background:rgba(18,18,18,.94);padding:0 12px;border-radius:10px;width:min(340px,92%);box-sizing:border-box}
+#box.fsm.hid #fsbar,#box.fsm.hid #ctl{display:none}
 .row{display:flex;gap:8px;margin-top:14px;direction:ltr}
 input{flex:1;padding:10px;border-radius:6px;border:1px solid #444;background:#222;color:#fff}
 button{padding:10px 16px;border:0;border-radius:6px;background:#fff;color:#000;font-weight:700}
 #st{margin-top:8px;font-size:14px;color:#aaa;min-height:20px}
 </style></head><body><main>
 <h1 id="ttl">No More Weakling. Time To Rule The Ring</h1>
-<div id="box"><div id="player"></div><div id="cap"><span id="capt"></span></div></div>
+<div id="box"><div id="player"></div><div id="tap"></div><div id="fsbar"><button id="fsx">✕ خروج</button><span><button id="bk">⏪ 10</button><button id="pp">⏯</button><button id="fw">10 ⏩</button></span></div><div id="cap"><span id="capt"></span></div></div>
 <div class="row"><input id="u" placeholder="https://youtu.be/..."><button id="go">ترجم فيديو تاني</button></div>
 <div style="margin-top:10px"><button id="fs" onclick="fsToggle()">⛶ ملء الشاشة</button></div><details id="ctl"><summary>⚙ إعدادات الترجمة</summary><div class="r"><label>حجم الخط</label><button id="szm">A-</button><button id="szp">A+</button></div><div class="r"><label>سُمك الخط</label><input id="wt" type="range" min="400" max="900" step="100"></div><div class="r"><label>نوع الخط</label><select id="ff"><option value="Cairo">Cairo</option><option value="Tajawal">Tajawal</option><option value="Almarai">Almarai</option><option value="Noto Kufi Arabic">Noto Kufi</option><option value="Noto Naskh Arabic">Noto Naskh</option><option value="Amiri">Amiri</option><option value="El Messiri">El Messiri</option></select></div><div class="r"><label>لون النص</label><span class="sw" data-k="tc" data-v="#ffffff" style="background:#ffffff"></span><span class="sw" data-k="tc" data-v="#ffe14d" style="background:#ffe14d"></span><span class="sw" data-k="tc" data-v="#4dffb8" style="background:#4dffb8"></span><span class="sw" data-k="tc" data-v="#6ec6ff" style="background:#6ec6ff"></span><span class="sw" data-k="tc" data-v="#000000" style="background:#000000"></span><input id="tc" type="color"></div><div class="r"><label>لون الشريط</label><span class="sw" data-k="bc" data-v="#000000" style="background:#000000"></span><span class="sw" data-k="bc" data-v="#ffffff" style="background:#ffffff"></span><span class="sw" data-k="bc" data-v="#c00000" style="background:#c00000"></span><span class="sw" data-k="bc" data-v="#0b3d91" style="background:#0b3d91"></span><input id="bc" type="color"></div><div class="r"><label>شفافية الشريط</label><input id="ba" type="range" min="0" max="100" step="5"></div><div class="r"><label></label><button id="nobar">بدون شريط</button><button id="bar">إظهار الشريط</button></div><div class="r"><label>حدود الحروف</label><input id="sw" type="range" min="0" max="6" step="1"></div><div class="r"><label>لون الحدود</label><span class="sw" data-k="sc2" data-v="#000000" style="background:#000000"></span><span class="sw" data-k="sc2" data-v="#ffffff" style="background:#ffffff"></span><input id="sc2" type="color"></div><div class="r"><label>مكان الشريط (اسحب الترجمة بإصبعك على الفيديو)</label><button id="pdn">⬇</button><button id="pup">⬆</button></div><div class="r"><button id="rst">إعادة الضبط للافتراضي</button></div></details><div id="st">الفيديو الأول جاهز بالترجمة. دوس تشغيل.</div>
 </main>
@@ -30,7 +37,17 @@ cues=cues.map(c=>[c[0],c[1],clean(c[2])]).filter(c=>c[2]);
 let vid="YGquao8LEc8",player,ready=0;
 function stat(){const st=document.getElementById("st");if(st)st.textContent="الترجمة محملة: "+cues.length+" سطر - "+(ready?"المشغل جاهز، دوس تشغيل":"جاري تحميل المشغل...")}
 stat();setTimeout(()=>{if(!ready)document.getElementById("st").textContent="الترجمة محملة: "+cues.length+" سطر - المشغل مش بيحمل، جرب متصفح تاني أو افتح VPN"},8000);
-function fsToggle(){const b=document.getElementById("box");if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const f=b.requestFullscreen||b.webkitRequestFullscreen;if(f)f.call(b);else document.getElementById("st").textContent="الشاشة الكاملة مش مدعومة هنا، قلب الموبايل عرضي"}}
+const ctlEl=()=>document.getElementById("ctl");let ctlHome=null;
+function isFS(){return document.getElementById("box").classList.contains("fsm")}
+function enterFS(){const b=document.getElementById("box"),c=ctlEl();ctlHome={p:c.parentNode,n:c.nextSibling};b.classList.add("fsm");b.classList.remove("hid");b.appendChild(c);c.open=false;try{const f=b.requestFullscreen||b.webkitRequestFullscreen;if(f){const r=f.call(b);if(r&&r.catch)r.catch(()=>{})}}catch(x){}}
+function exitFS(){const b=document.getElementById("box"),c=ctlEl();b.classList.remove("fsm","hid");if(ctlHome){ctlHome.p.insertBefore(c,ctlHome.n);ctlHome=null}try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}
+function fsToggle(){isFS()?exitFS():enterFS()}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&isFS())exitFS()});document.addEventListener("webkitfullscreenchange",()=>{if(!document.webkitFullscreenElement&&isFS())exitFS()});
+document.getElementById("tap").onclick=()=>document.getElementById("box").classList.toggle("hid");
+document.getElementById("fsx").onclick=exitFS;
+document.getElementById("pp").onclick=()=>{try{player.getPlayerState()===1?player.pauseVideo():player.playVideo()}catch(x){}};
+document.getElementById("bk").onclick=()=>{try{player.seekTo(Math.max(0,player.getCurrentTime()-10),true)}catch(x){}};
+document.getElementById("fw").onclick=()=>{try{player.seekTo(player.getCurrentTime()+10,true)}catch(x){}};
 const INV="https://yt.chocolatemoo53.com";
 function load(id){vid=id;if(player&&player.loadVideoById)player.loadVideoById(id);}
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player("player",{videoId:vid,playerVars:{playsinline:1,rel:0,fs:0,cc_load_policy:0},events:{onReady:function(e){ready=1;stat();try{e.target.unloadModule("captions")}catch(x){}},onStateChange:function(e){try{e.target.unloadModule("captions")}catch(x){}setTitle()}}});
